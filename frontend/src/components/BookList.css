@@ -1,0 +1,239 @@
+:root {
+  --primary-color: #4a90e2; /* Primary Blue */
+  --secondary-color: #f5f7fa; /* Light Gray */
+  --card-background: #ffffff; /* White Background */
+  --text-color: #333; /* Dark Gray */
+  --hover-color: #e2f0ff; /* Light Blue Hover */
+  --shadow-color: rgba(0, 0, 0, 0.1); /* Shadow for cards */
+  --button-hover-color: #0056b3; /* Dark Blue Hover */
+  --green: #28a745; /* Green for checkout */
+  --red: orangered; /* Red for subscribe */
+}
+
+body {
+  font-family: "Arial", sans-serif;
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+}
+
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 30px;
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--card-background);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px var(--shadow-color);
+  overflow: hidden;
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  transform: translateY(20px);
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards;
+  animation-delay: calc(0.1s * var(--i));
+}
+
+.book-image {
+  width: 100%;
+  height: 250px; /* Set a fixed height for consistency */
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.1), 0 6px 12px rgba(0, 0, 0, 0.1); /* Add a book-like shadow effect */
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  margin-bottom: 15px;
+  background-color: #f5f7fa; /* Lighter background for a book-like feel */
+  position: relative;
+}
+
+.book-image::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 4px solid #d1d1d1; /* Simulate the book's spine border */
+  border-radius: 8px;
+  z-index: 1; /* Ensure the border sits on top of the image */
+}
+
+.book-card:hover .book-image {
+  transform: scale(1.05); /* Slight zoom effect when hovered */
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.2), 0 12px 24px rgba(0, 0, 0, 0.15); /* Increased shadow for hover */
+}
+
+.book-card h4 {
+  font-size: 1.4em;
+  margin: 10px 0;
+  color: var(--primary-color);
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.book-card p {
+  font-size: 0.95em;
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.book-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+
+.book-card h4:hover {
+  color: var(--hover-color);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+@keyframes fadeInUp {
+  0% {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.sidebar {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 20px;
+  width: 220px;
+  border-radius: 12px;
+  position: sticky;
+  top: 20px;
+  height: fit-content;
+}
+
+.sidebar h3 {
+  color: var(--secondary-color);
+  font-size: 1.6em;
+  margin-bottom: 20px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin: 12px 0;
+  padding: 12px;
+  background-color: var(--card-background);
+  color: var(--primary-color);
+  text-align: center;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.sidebar li:hover {
+  background-color: var(--hover-color);
+}
+
+.container {
+  display: flex;
+  gap: 30px;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.get-book-btn,
+.checkout-btn,
+.subscribe-btn {
+  width: 100%; 
+  margin-top: 12px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.get-book-btn {
+  background-color: #007bff;
+}
+
+.checkout-btn {
+  background-color: var(--green);
+}
+
+.subscribe-btn {
+  background-color: var(--red);
+}
+
+.get-book-btn:hover {
+  background-color: var(--button-hover-color);
+  transform: translateY(-2px);
+}
+
+.checkout-btn:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+}
+
+.subscribe-btn:hover {
+  background-color: darkred;
+  transform: translateY(-2px);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .book-list {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .book-card {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .book-image {
+    height: 180px;
+  }
+
+  .get-book-btn,
+  .checkout-btn,
+  .subscribe-btn {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .book-card {
+    padding: 10px;
+  }
+
+  .book-image {
+    height: 150px;
+  }
+
+  .get-book-btn,
+  .checkout-btn,
+  .subscribe-btn {
+    padding: 10px;
+  }
+}

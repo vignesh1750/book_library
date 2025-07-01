@@ -1,0 +1,463 @@
+/* Profile Page Styles */
+.profile-page-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr; /* Layout with profile and wishlist in smaller columns */
+  gap: 20px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #f4f7fb; /* Soft light background */
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Modern font */
+  color: #333;
+  animation: fadeIn 0.5s ease-in-out;
+  max-width: 1200px;
+  overflow: hidden; /* Prevent scrolling in the profile container */
+}
+
+/* Header Styles for Profile, Book Checkout, Wishlist */
+.header-container {
+  display: flex; /* Flexbox to align headings in a row */
+  justify-content: space-evenly; /* Space headings evenly */
+  align-items: center; /* Vertically center headings */
+  width: 100%;
+  padding: 10px 0;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px; /* Space between header and content */
+}
+
+/* Individual Header Items (Profile, Checkout, Wishlist) */
+.profile-column h2,
+.checkout-column h2,
+.wishlist-column h2
+{
+  font-size: 2.5em;
+  font-weight: 600;
+  color: #1a73e8; /* Soft blue color */
+  text-align: center;
+  padding: 10px 20px;
+  border-radius: 6px;
+  transition: background-color 0.3s;
+}
+
+/* Hover effect for headers */
+.profile-column h2:hover,
+.checkout-column h2:hover,
+.wishlist-column h2:hover {
+  background-color: #f1f8ff; /* Light blue on hover */
+  cursor: pointer;
+}
+
+/* Column Containers */
+.profile-column,
+.checkout-column,
+.wishlist-column {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Slightly stronger shadow for a professional look */
+  animation: fadeIn 0.6s ease;
+  transition: box-shadow 0.3s ease;
+  overflow-y: auto; /* Allow these sections to scroll independently */
+  max-height: 70vh; /* Set a max-height to control scrollable area */
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Media query for smaller screens */
+@media (max-width: 768px) {
+  .profile-page-container {
+    grid-template-columns: 1fr; /* Single column layout on smaller devices */
+  }
+
+  .header-container {
+    flex-direction: column; /* Stack headings vertically on small screens */
+    align-items: flex-start; /* Align headers to the left */
+  }
+
+  .header-item {
+    font-size: 2em;
+    padding: 8px 16px;
+  }
+}
+
+/* Book Checkout Card Styles */
+.Book-checkout-card {
+  background: #ffffff;
+  padding: 20px 30px;
+  margin: 15px 0; /* Add margin between cards */
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+  font-size: 1.2em;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+  max-width: 400px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover effect for checkout cards */
+.Book-checkout-card:hover {
+  transform: translateY(-6px); /* Lift the card slightly on hover */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); /* Add stronger shadow on hover */
+  cursor: pointer; /* Change cursor to pointer on hover */
+  transition: all 0.3s ease; /* Smooth transition */
+}
+
+/* Card Title (Book Name) */
+.Book-checkout-card .Book-title {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: #1a73e8;
+  margin-bottom: 10px;
+  text-transform: capitalize;
+  transition: color 0.3s ease;
+}
+
+/* Card Description */
+.Book-checkout-card .Book-description {
+  font-size: 1.1em;
+  color: #607d8b;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+/* Book Due Date */
+.Book-checkout-card .due-date {
+  font-size: 1.1em;
+  color: #ff9800;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* Fine Amount (if any) */
+.Book-checkout-card .fine-amount {
+  font-size: 1.1em;
+  color: #e53935;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.Book-checkout-card .action-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.return-button {
+  padding: 12px 18px;
+  background: linear-gradient(45deg, #1a73e8, #2196f3);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.1em;
+  transition: transform 0.2s, background-color 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 48%;
+  text-align: center;
+}
+
+.return-button:hover{
+  transform: scale(1.05);
+  background: linear-gradient(45deg, #0d47a1, #1976d2);
+}
+
+/* User Info Section */
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.user-info p {
+  font-size: 1.1rem;
+  color: #666;
+  margin: 5px 0;
+  line-height: 1.6;
+  font-family: 'Roboto', sans-serif;
+}
+
+.user-info strong {
+  font-weight: 600;
+  color: #2d87f0; /* Soft blue color for the labels */
+}
+
+.total-fine {
+  font-size: 1.2rem;
+  color: #e74c3c; /* Red color for fine */
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+.total-fine::before {
+  font-size: 1.4rem;
+}
+
+/* Rounded edges for each piece of info */
+.user-info p,
+.total-fine {
+  border-radius: 8px;
+  padding: 10px;
+  background-color: #fafafa;
+}
+
+.return-button:active{
+  transform: scale(0.98);
+}
+
+button:focus {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+/* Book Card Footer */
+.book-checkout-card .card-footer {
+  margin-top: 15px;
+  font-size: 1.1em;
+  color: #9e9e9e;
+  text-align: center;
+}
+
+/* Hover Effect on Card Image (if present) */
+.book-checkout-card img {
+  max-width: 100%;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+  margin-bottom: 15px;
+}
+
+.book-checkout-card img:hover {
+  transform: scale(1.05);
+}
+
+/* Hover Effect on Card Image (if present) */
+.book-checkout-card img {
+  max-width: 100%;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+  margin-bottom: 15px;
+}
+
+.book-checkout-card img:hover {
+  transform: scale(1.05);
+}
+
+/* Styling for When Book is Due Soon */
+.book-checkout-card .due-date.due-soon {
+  color: #e53935;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .book-checkout-card {
+    padding: 15px;
+    max-width: 100%;
+    margin: 10px auto;
+  }
+
+  .book-title {
+    font-size: 1.3em;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .return-button {
+    width: 100%;
+    padding: 12px 0;
+  }
+
+  .book-description {
+    font-size: 1em;
+  }
+
+  .due-date,
+  .fine-amount {
+    font-size: 1.05em;
+  }
+}
+
+/* No Books or Wishlist Message */
+.no-books-container,
+.no-wishlist-container {
+  text-align: center;
+  font-size: 1.2em;
+  font-style: italic;
+  color: #607d8b;
+}
+
+/* Responsive Design */
+
+/* Tablet and smaller devices */
+@media (max-width: 768px) {
+  .profile-page-container {
+    grid-template-columns: 1fr; /* Single column layout */
+    padding: 15px;
+  }
+
+  h2 {
+    font-size: 2em;
+  }
+
+  .profile-column,
+  .checkout-column,
+  .wishlist-column {
+    padding: 15px;
+  }
+
+  .book-item,
+  .wishlist-item {
+    margin: 8px 0;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 480px) {
+  .profile-page-container {
+    grid-template-columns: 1fr; /* Single column layout */
+    padding: 10px;
+  }
+
+  .profile-column,
+  .checkout-column,
+  .wishlist-column {
+    padding: 10px;
+  }
+
+  h2 {
+    font-size: 1.8em;
+  }
+}
+
+/* General Button Styles */
+button {
+  padding: 8px 10px;  /* Reduced padding for smaller buttons */
+  font-size: 0.9rem;  /* Slightly smaller font size */
+  border: none;
+  border-radius: 4px;  /* Slightly smaller border radius for a more compact look */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+  margin:5px;
+}
+
+/* Details Button */
+.details-button {
+  background-color: #007bff;
+  color: white;
+  box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);  /* Reduced shadow for smaller button */
+}
+
+.details-button:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);  /* Lift effect */
+  box-shadow: 0 6px 10px rgba(0, 123, 255, 0.3);
+}
+
+/* Checkout Button */
+.checkout-button {
+  background-color: #28a745;
+  color: white;
+  box-shadow: 0 4px 6px rgba(40, 167, 69, 0.2);  /* Reduced shadow for smaller button */
+}
+
+.checkout-button:hover {
+  background-color: #218838;
+  transform: translateY(-2px);  /* Lift effect */
+  box-shadow: 0 6px 10px rgba(40, 167, 69, 0.3);
+}
+
+/* Subscribe Button (when book is out of stock) */
+.subscribe-button {
+  background-color: #ffc107;
+  color: white;
+  box-shadow: 0 4px 6px rgba(255, 193, 7, 0.2);  /* Reduced shadow for smaller button */
+}
+
+.subscribe-button:hover {
+  background-color: #e0a800;
+  transform: translateY(-2px);  /* Lift effect */
+  box-shadow: 0 6px 10px rgba(255, 193, 7, 0.3);
+}
+
+/* Disabled Button Styles */
+button:disabled {
+  background-color: #6c757d;
+  color: #e2e2e2;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+button:disabled:hover {
+  background-color: #6c757d;
+  transform: none;
+  box-shadow: none;
+}
+
+
+/* Button styles */
+.remove-button {
+  background-color: #ff4d4d; /* Red color to indicate removal */
+  color: white;
+  font-size: 14px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover effect for Remove button */
+.remove-button:hover {
+  background-color: #e60000; /* Darker red for hover */
+  transform: scale(1.05); /* Slightly increase size on hover */
+}
+
+/* Focus effect for accessibility */
+.remove-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 77, 77, 0.6); /* Highlight focus state */
+}
+
+/* Disabled button styling */
+.remove-button:disabled {
+  background-color: #f5f5f5; /* Light gray when disabled */
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+
+.returned {
+  color: green;
+  font-weight: bold;
+}
+
+.not-returned {
+  color: red;
+  font-weight: bold;
+}
+

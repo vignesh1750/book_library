@@ -1,0 +1,68 @@
+/* src/components/SearchBar.css */
+
+/* Main Search Bar Container */
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  gap: 10px;
+}
+
+/* Input Container with Search Button */
+.search-input-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  border: 1px solid #ccc;
+  border-radius: 50px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+/* Input Field Styling */
+.search-input-container input {
+  flex: 1;
+  padding: 10px 15px;
+  border: none;
+  font-size: 1em;
+  outline: none;
+}
+
+/* Search Button Styling */
+.search-button {
+  padding: 10px 15px;
+  background-color: #f8f8f8;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.search-button:hover {
+  background-color: #e0e0e0;
+}
+
+/* Search Icon Styling */
+.search-button img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Profile Button Styling */
+.profile-button {
+  padding: 10px 20px;
+  color: #fff;
+  background-color: #cc0000;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.profile-button:hover {
+  background-color: #b30000;
+}
